@@ -1,155 +1,118 @@
 import './style.css';
+import { useState } from 'react';
 
 import StudentCard from './components/StudentCard.jsx';
-import { useState } from 'react';
 import StudentForm from './StudentForm.jsx';
-import pro from './assets/pro.webp'
-import bro from './assets/bro.avif'
-import woman from './assets/woman.webp'
-import gra from './assets/gra.avif'
+
+import pro from './assets/pro.webp';
+import bro from './assets/bro.avif';
+import woman from './assets/woman.webp';
+import gra from './assets/gra.avif';
 
 function App() {
-
-    const  [etudiants,setEtudiants] = useState([
+  const [etudiants, setEtudiants] = useState([
     {
-    id:1,
-    nom:"Rhouma",
-    prenom:"Montassar",
-    Email:'montassarrhouma82@gmail.com',
-    telephone:'95884692',
-    filiere:"genie logiciel et system d information",
-    Annee:"2éme annee",
-    Groupe:"GLSI2",
-    ville:"Mahdia",
-    image : pro,
-    },
-
-    {
-    id:2,
-    nom:'Mariem',
-    prenom:'Marzouk',
-    Email:"mariemmarouk@gmail.com",
-    telephone:'98765432',
-    filiere:"genie logiciel et system d information",
-    Annee:"2éme annee",
-    Groupe:"GLSI2",
-    ville:"nabeul",
-    image : woman,
-   },
-
-    {
-    id:3,
-    nom:"amine",
-    prenom:"Guesmi",
-    Email:"ahmedbenschalah@gmail.com",
-    telephone:'98765431',
-    filiere:"genie logiciel et system d information",
-    Annee:"2éme annee",
-    Groupe:"GLSI2",
-    ville:"Mahdia",
-    image : bro,
+      id: 1,
+      nom: "Rhouma",
+      prenom: "Montassar",
+      email: "montassarrhouma82@gmail.com",
+      telephone: "95884692",
+      filiere: "GLSI",
+      anneeEtude: "2ème année",
+      groupe: "GLSI2",
+      ville: "Mahdia",
+      image: pro,
     },
     {
-    id:3,
-    nom:"Maram",
-    prenom:"benali",
-    Email:"marambenali@gmail.com",
-    telephone:'98765431',
-    filiere:"genie logiciel et system d information",
-    Annee:"2éme annee",
-    Groupe:"GLSI2",
-    ville:"sfax",
-    image : gra,
-    }
+      id: 2,
+      nom: "Marzouk",
+      prenom: "Mariem",
+      email: "mariemmarouk@gmail.com",
+      telephone: "98765432",
+      filiere: "GLSI",
+      anneeEtude: "2ème année",
+      groupe: "GLSI2",
+      ville: "Nabeul",
+      image: woman,
+    },
+    {
+      id: 3,
+      nom: "Guesmi",
+      prenom: "Amine",
+      email: "ahmedbenschalah@gmail.com",
+      telephone: "98765431",
+      filiere: "GLSI",
+      anneeEtude: "2ème année",
+      groupe: "GLSI2",
+      ville: "Mahdia",
+      image: bro,
+    },
+    {
+      id: 4,
+      nom: "Benali",
+      prenom: "Maram",
+      email: "marambenali@gmail.com",
+      telephone: "98765430",
+      filiere: "GLSI",
+      anneeEtude: "2ème année",
+      groupe: "GLSI2",
+      ville: "Sfax",
+      image: gra,
+    },
   ]);
-      {etudiants.map((etudiant) => (
-      <StudentCard
-        key={etudiant.id}
-        id={etudiant.id}
-        nom={etudiant.nom}
-        prenom={etudiant.prenom}
-        Email={etudiant.Email}
-        telephone={etudiant.telephone}
-        filiere={etudiant.filiere}
-        Annee={etudiant.Annee}
-        Groupe={etudiant.Groupe}
-        ville={etudiant.ville}
-        image={etudiant.image}
-        />
-      ))}
-      
-  function ajouterEtudiant() {
-    const nouvelEtudiant = {
-      id:4,
-      nom: "Ben Salem",
-      prenom: "Ahmed",
-      Email: "bensalemAhmed@gmail.com",
-      telephone: "25469876",
-      filiere: "genie logiciel et system d information",
-      Annee: "2ème annee",
-      Groupe: "GLSI1",
-      ville: "sfax",
-      image: ""
+
+  const [etudiantAModifier, setEtudiantAModifier] = useState(null);
+
+  function ajouterEtudiant(nouvelEtudiant) {
+    const etudiantAvecId = {
+      ...nouvelEtudiant,
+      id: Date.now(),
     };
 
-    setEtudiants([...etudiants, nouvelEtudiant]);
+    setEtudiants((anciensEtudiants) => [...anciensEtudiants, etudiantAvecId]);
   }
+
   function supprimerEtudiant(id) {
-    setEtudiants(anciensEtudiants => anciensEtudiants.filter(etudiant => etudiant.id !== id)
-    );
-  }
-  function modifierEtudiant(id) {
-    const nouveauprenom = prompt("entrez le nouveau prenom:");
-    if(
-      nouveauprenom !== null &&
-      nouveauprenom.trim() !==""
-
-    )
-    {
-    setEtudiants((anciensEtudiants) => 
-      anciensEtudiants.map(
-        (etudiant)=>
-          etudiant.id === id
-           ? {...etudiant,
-              prenom:nouveauprenom.trim(),
-            }
-            :etudiant,
-      ),
+    setEtudiants((anciensEtudiants) =>
+      anciensEtudiants.filter((etudiant) => etudiant.id !== id)
     );
   }
 
+  function modifierEtudiant(etudiant) {
+    setEtudiantAModifier(etudiant);
   }
 
+  function enregistrerModification(etudiantModifie) {
+    setEtudiants((anciensEtudiants) =>
+      anciensEtudiants.map((etudiant) =>
+        etudiant.id === etudiantAModifier.id
+          ? { ...etudiantModifie, id: etudiant.id } // on conserve l'id
+          : etudiant
+      )
+    );
+
+    setEtudiantAModifier(null);
+  }
 
   return (
     <div className="container">
-      <StudentForm 
-          onAjouterEtudiant={ajouterEtudiant}
+      <StudentForm
+        key={etudiantAModifier ? etudiantAModifier.id : "nouveau"}
+        onAjouterEtudiant={ajouterEtudiant}
+        etudiantAModifier={etudiantAModifier}
+        onModifierEtudiant={enregistrerModification}
       />
-      {etudiants.map((etudiant,id) => (
+
+      {etudiants.map((etudiant) => (
         <StudentCard
-          key={id}
-          id={etudiant.id}
-          nom={etudiant.nom}
-          prenom={etudiant.prenom}
-          Email={etudiant.Email}
-          telephone={etudiant.telephone}
-          filiere={etudiant.filiere}
-          Annee={etudiant.Annee}
-          Groupe={etudiant.Groupe}
-          ville={etudiant.ville}
-          image={etudiant.image}
-          supprimerEtudiant={supprimerEtudiant}
-          onmodifier={modifierEtudiant}
+          key={etudiant.id}
+          etudiant={etudiant}
+          onModifier={modifierEtudiant}
+          onSupprimer={supprimerEtudiant}
         />
       ))}
-
-      <button onClick={ajouterEtudiant}>
-        Ajouter un étudiant
-      </button>
-
-      
     </div>
   );
 }
+
 export default App;

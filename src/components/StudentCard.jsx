@@ -1,33 +1,23 @@
-function StudentCard(props) {
+function StudentCard({ etudiant, onModifier, onSupprimer }) {
   return (
     <div className="card">
-
-      <img src={props.image} alt="Photo étudiant" />
+      {etudiant.image && <img src={etudiant.image} alt="Photo étudiant" />}
 
       <h2>Fiche étudiant</h2>
 
-      <p>Nom et Prénom : {props.prenom} {props.nom}</p>
-
-      <p>Age : {props.age} ans</p>
-
-      <p>Email : {props.email}</p>
-
-      <p>Téléphone : {props.telephone}</p>
-      
-      <p>Filière : {props.filiere}</p>
-
-      <p>Année d'étude : {props.anneeEtude}</p>
-
-      <p>Groupe : {props.groupe}</p>
-
-      <p>Ville : {props.ville}</p>
-
-      <p>UMG : {props.umg}</p>
+      <p>Nom et Prénom : {etudiant.prenom} {etudiant.nom}</p>
+      <p>Email : {etudiant.email}</p>
+      <p>Téléphone : {etudiant.telephone}</p>
+      <p>Filière : {etudiant.filiere}</p>
+      <p>Année d'étude : {etudiant.anneeEtude}</p>
+      <p>Groupe : {etudiant.groupe}</p>
+      <p>Ville : {etudiant.ville}</p>
 
       <button type="button">Contacter</button>
-
+      <button onClick={() => onModifier(etudiant)}>Modifier</button>
+      <button onClick={() => onSupprimer(etudiant.id)}>Supprimer</button>
     </div>
-  )
+  );
 }
 
-export default StudentCard
+export default StudentCard;

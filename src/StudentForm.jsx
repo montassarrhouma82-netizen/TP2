@@ -1,73 +1,202 @@
 import { useState } from 'react';
-function handleSubmit(e) {
-  e.preventDefault();
-  const nouveletudiant = {
-    nom : nom,
-    prenom : prenom,
-    email : email,
-    telephone : telephone,
-    filiere : filiere,
-    annee : annee,
-    groupe : groupe,
-    ville : ville,
 
-  };
-  console.log("nouvel etudiant ajoute : ",nouveletudiant);
-  onajouteretudiant(nouveletudiant);
-}
-function ajouterEtudiant(nouveletudiant) {
-  const etudiantAvecid = {
-    ...nouveletudiant,
-    id: date.now(),
-  };
-  setEtudiants((anciensEtudiants) => [...anciensEtudiants, etudiantAvecid]);
-}
+function StudentForm({
+  onAjouterEtudiant,
+  etudiantAModifier,
+  onModifierEtudiant,
+}) {
+  const [nom, setNom] = useState(etudiantAModifier?.nom || "");
+  const [prenom, setPrenom] = useState(etudiantAModifier?.prenom || "");
+  const [email, setEmail] = useState(etudiantAModifier?.email || "");
+  const [telephone, setTelephone] = useState(etudiantAModifier?.telephone || "");
+  const [filiere, setFiliere] = useState(etudiantAModifier?.filiere || "");
+  const [anneeEtude, setAnneeEtude] = useState(etudiantAModifier?.anneeEtude || "");
+  const [groupe, setGroupe] = useState(etudiantAModifier?.groupe || "");
+  const [ville, setVille] = useState(etudiantAModifier?.ville || "");
+  const [image, setImage] = useState(etudiantAModifier?.image || "");
 
-function StudentForm({onajouteretudiant}) {
-  const [nom, setNom] = useState('');
-  const [prenom, setPrenom] = useState('');
-  const [email, setEmail] = useState('');
-  const [telephone, setTelephone] = useState('');
-  const [filiere, setFiliere] = useState('GLSI');
-  const [annee, setAnnee] = useState('');
-  const [groupe, setGroupe] = useState('');
-  const [ville, setVille] = useState('');
+  const [erreurs, setErreurs] = useState({});
+
+  function validerFormulaire() {
+    const nouvellesErreurs = {};
+
+    if (!nom.trim()) {
+      nouvellesErreurs.nom = "Nom est obligatoire";
+    }
+    if (!prenom.trim()) {
+      nouvellesErreurs.prenom = "Prenom est obligatoire";
+    }
+    if (!email.trim()) {
+      nouvellesErreurs.email = "Email est obligatoire";
+    } else if (!email.includes("@") || !email.includes(".")) {
+      nouvellesErreurs.email = "Email invalide";
+    }
+    if (!telephone.trim()) {
+      nouvellesErreurs.telephone = "Telephone est obligatoire";
+    }
+
+    setErreurs(nouvellesErreurs);
+    return Object.keys(nouvellesErreurs).length === 0; // true = aucune erreur
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const nouvelEtudiant = {
+      nom,
+      prenom,
+      email,
+      telephone,
+      filiere,
+      anneeEtude,
+      groupe,
+      ville,
+      image,
+    };
+
+    console.log("Avant soumission :", nouvelEtudiant);
+
+    if (!validerFormulaire()) {
+      return;
+    }
+
+    if (etudiantAModifier) {
+      onModifierEtudiant({
+        ...etudiantAModifier,
+        ...nouvelEtudiant,
+      });
+    } else {
+      onAjouterEtudiant(nouvelEtudiant);
+    }
+  }
+
   return (
     <>
-      <h1>Ajouter un etudiant</h1>
+      <h2>
+        {etudiantAModifier ? "Modifier l'étudiant" : "Ajouter un étudiant"}
+      </h2>
+
       <form onSubmit={handleSubmit} className="student-form">
-        <label htmlFor="nom">Nom : </label><br></br>
-        <input type="text" id="nom" name="nom" value={nom} onChange={(e) => setNom(e.target.value)} /><br></br>
+        <div className="form-group">
+          <label htmlFor="nom">Nom :</label>
+          <input
+            type="text"
+            id="nom"
+            name="nom"
+            value={nom}
+            onChange={(e) => setNom(e.target.value)}
+            required
+          />
+          {erreurs.nom && <p className="error-msg">{erreurs.nom}</p>}
+        </div>
 
-        <label htmlFor="prenom">Prenom :</label><br></br>
-        <input type="text" id="prenom" name="prenom" value={prenom} onChange={(e) => setPrenom(e.target.value)} /><br></br>
+        <div className="form-group">
+          <label htmlFor="prenom">Prenom :</label>
+          <input
+            type="text"
+            id="prenom"
+            name="prenom"
+            value={prenom}
+            onChange={(e) => setPrenom(e.target.value)}
+            required
+          />
+          {erreurs.prenom && <p className="error-msg">{erreurs.prenom}</p>}
+        </div>
 
-        <label htmlFor="email">Email :</label><br></br>
-        <input type="email" id="email" name="email" value={email} onChange={(e) => setEmail(e.target.value)} /><br></br>
+        <div className="form-group">
+          <label htmlFor="email">Email :</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          {erreurs.email && <p className="error-msg">{erreurs.email}</p>}
+        </div>
 
-        <label htmlFor="telephone">Telephone :</label><br></br>
-        <input type="text" id="telephone" name="telephone" value={telephone} onChange={(e) => setTelephone(e.target.value)} /><br></br>
+        <div className="form-group">
+          <label htmlFor="telephone">Telephone :</label>
+          <input
+            type="tel"
+            id="telephone"
+            name="telephone"
+            value={telephone}
+            onChange={(e) => setTelephone(e.target.value)}
+            required
+          />
+          {erreurs.telephone && <p className="error-msg">{erreurs.telephone}</p>}
+        </div>
 
-        <div className="form_group">
-          <label htmlFor="filiere">Filliere :</label><br></br>
-          <select name="filiere" id="filiere" value={filiere} onChange={(e) => setFiliere(e.target.value)}>
-            <option>choisir une filiere</option>
+        <div className="form-group">
+          <label htmlFor="filiere">Filière :</label>
+          <select
+            id="filiere"
+            name="filiere"
+            value={filiere}
+            onChange={(e) => setFiliere(e.target.value)}
+            required
+          >
+            <option value="">Choisir une filière</option>
             <option value="GLSI">GLSI</option>
             <option value="LCS">LCS</option>
             <option value="LBC">LBC</option>
           </select>
-        </div><br></br>
+        </div>
 
-        <label htmlFor="anne">Annee d'etude :</label><br></br>
-        <input type="text" id="anne" name="anne" value={annee} onChange={(e) => setAnnee(e.target.value)} /><br></br>
+        <div className="form-group">
+          <label htmlFor="anneeEtude">Annee d'etude :</label>
+          <input
+            type="text"
+            id="anneeEtude"
+            name="anneeEtude"
+            value={anneeEtude}
+            onChange={(e) => setAnneeEtude(e.target.value)}
+          />
+        </div>
 
-        <label htmlFor="groupe">Groupe :</label><br></br>
-        <input type="text" id="groupe" name="groupe" value={groupe} onChange={(e) => setGroupe(e.target.value)} /><br></br>
+        <div className="form-group">
+          <label htmlFor="groupe">Groupe :</label>
+          <input
+            type="text"
+            id="groupe"
+            name="groupe"
+            value={groupe}
+            onChange={(e) => setGroupe(e.target.value)}
+          />
+        </div>
 
-        <label htmlFor="ville">Ville :</label><br></br>
-        <input type="text" id="ville" name="ville" value={ville} onChange={(e) => setVille(e.target.value)} /><br></br>
+        <div className="form-group">
+          <label htmlFor="ville">Ville :</label>
+          <input
+            type="text"
+            id="ville"
+            name="ville"
+            value={ville}
+            onChange={(e) => setVille(e.target.value)}
+          />
+        </div>
 
-        <button type="submit" className='btn_submit'>Ajouter</button>
+        <div className="form-group">
+          <label htmlFor="image">Image :</label>
+          <input
+            type="file"
+            id="image"
+            accept="image/*"
+            onChange={(e) => {
+              const fichier = e.target.files[0]; // récupère l'image choisie
+
+              if (fichier) {
+                setImage(URL.createObjectURL(fichier)); // URL temporaire
+              }
+            }}
+          />
+        </div>
+
+        <button type="submit" className="btn-submit">
+          {etudiantAModifier ? "Modifier" : "Ajouter"}
+        </button>
       </form>
     </>
   );
