@@ -1,0 +1,43 @@
+.etudiants {
+  padding: 20px;
+}
+
+.etudiants > h2 {
+  margin: 24px 0 12px;
+}
+
+.actions {
+  margin: 10px 0 20px;
+}
+
+.search {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 10px auto 24px;
+  padding: 10px;
+  box-sizing: border-box;
+  font-size: 14px;
+  color: #333;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.search:focus {
+  outline: none;
+  border-color: #8e44ad;
+}
+
+.students {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.vide {
+  color: #777;
+  font-size: 15px;
+}

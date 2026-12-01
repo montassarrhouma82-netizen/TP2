@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function StudentCard({ etudiant, onModifier, onSupprimer }) {
   return (
     <div className="card">
@@ -13,9 +15,15 @@ function StudentCard({ etudiant, onModifier, onSupprimer }) {
       <p>Groupe : {etudiant.groupe}</p>
       <p>Ville : {etudiant.ville}</p>
 
-      <button type="button">Contacter</button>
-      <button onClick={() => onModifier(etudiant)}>Modifier</button>
-      <button onClick={() => onSupprimer(etudiant.id)}>Supprimer</button>
+      <Link className="btn-link" to={`/etudiants/${etudiant.id}`}>
+        Voir les détails
+      </Link>
+      <button type="button" onClick={() => onModifier(etudiant)}>
+        Modifier
+      </button>
+      <button type="button" onClick={() => onSupprimer(etudiant.id)}>
+        Supprimer
+      </button>
     </div>
   );
 }

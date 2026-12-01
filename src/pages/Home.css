@@ -1,0 +1,14 @@
+.home {
+  width: 100%;
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 30px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.home p {
+  font-size: 15px;
+}

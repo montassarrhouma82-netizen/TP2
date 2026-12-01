@@ -1,0 +1,12 @@
+.footer {
+  margin-top: auto; /* colle le footer en bas de la page */
+  background-color: #8e44ad;
+  padding: 16px;
+  text-align: center;
+}
+
+.footer p {
+  color: #fff;
+  font-size: 13px;
+  margin: 4px 0;
+}

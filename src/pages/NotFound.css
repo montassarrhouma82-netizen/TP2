@@ -1,0 +1,8 @@
+.not-found {
+  padding: 40px 20px;
+}
+
+.not-found a {
+  color: #8e44ad;
+  font-weight: bold;
+}

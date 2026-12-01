@@ -28,7 +28,7 @@ function StudentForm({
     }
     if (!email.trim()) {
       nouvellesErreurs.email = "Email est obligatoire";
-    } else if (!email.includes("@") || !email.includes(".")) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       nouvellesErreurs.email = "Email invalide";
     }
     if (!telephone.trim()) {
@@ -185,10 +185,13 @@ function StudentForm({
             id="image"
             accept="image/*"
             onChange={(e) => {
-              const fichier = e.target.files[0]; // récupère l'image choisie
+              const fichier = e.target.files[0]; 
 
               if (fichier) {
-                setImage(URL.createObjectURL(fichier)); // URL temporaire
+                
+                const lecteur = new FileReader();
+                lecteur.onload = () => setImage(lecteur.result);
+                lecteur.readAsDataURL(fichier);
               }
             }}
           />
